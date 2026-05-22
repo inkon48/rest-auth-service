@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in</title>
+    <script>
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+      const syncTheme = () => document.documentElement.classList.toggle("dark", prefersDark.matches);
+      syncTheme();
+      prefersDark.addEventListener?.("change", syncTheme);
+    </script>
+    <script>
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              serif: ["Fraunces", "Georgia", "serif"],
+            },
+            boxShadow: {
+              soft: "0 24px 80px -32px rgba(15, 23, 42, 0.25)",
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+      }
+
+      .fade-in {
+        animation: fade-in 420ms ease-out both;
+      }
+
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      input[data-invalid="true"] {
+        border-color: rgb(244 63 94);
+        box-shadow: 0 0 0 4px rgb(244 63 94 / 0.1);
+      }
+
+      .dark input[data-invalid="true"] {
+        border-color: rgb(251 113 133);
+        box-shadow: 0 0 0 4px rgb(251 113 133 / 0.12);
+      }
+
+      .banner-enter {
+        animation: banner-enter 220ms ease-out both;
+      }
+
+      @keyframes banner-enter {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-slate-100 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <main class="min-h-screen px-4 py-10 sm:px-6 lg:px-8">
+      <div class="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-6xl items-center justify-center">
+        <section
+          class="fade-in w-full max-w-[420px] rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-soft backdrop-blur dark:border-slate-800 dark:bg-slate-900/90 sm:p-8"
+          aria-labelledby="login-title"
+        >
+          <div class="mb-8">
+            <p class="mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+              Welcome back
+            </p>
+            <h1 id="login-title" class="font-serif text-3xl leading-tight text-slate-950 dark:text-white">
+              Sign in to your account
+            </h1>
+          
+          </div>
+
+          <div class="mb-6 grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              <i data-lucide="chrome" class="h-4 w-4"></i>
+              Google
+            </button>
+            <button
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              <i data-lucide="github" class="h-4 w-4"></i>
+              GitHub
+            </button>
+          </div>
+
+          <div class="relative mb-6">
+            <div class="absolute inset-0 flex items-center" aria-hidden="true">
+              <div class="w-full border-t border-slate-200 dark:border-slate-800"></div>
+            </div>
+            <div class="relative flex justify-center">
+              <span class="bg-white px-3 text-xs font-medium uppercase tracking-[0.16em] text-slate-500 dark:bg-slate-900 dark:text-slate-400">
+                or continue with
+              </span>
+            </div>
+          </div>
+
+          <div
+            id="error-banner"
+            class="banner-enter mb-4 hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-200"
+            role="alert"
+            aria-live="assertive"
+          >
+            Incorrect email or password.
+          </div>
+
+          <form id="login-form" class="space-y-4" novalidate>
+            <div>
+              <label for="email" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                Email Address
+              </label>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
+                  <i data-lucide="mail" class="h-4 w-4"></i>
+                </span>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="jane@example.com"
+                  autocomplete="email"
+                  required
+                  aria-describedby="email-error"
+                  class="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/10"
+                />
+              </div>
+              <p id="email-error" class="mt-1.5 hidden text-sm text-rose-600 dark:text-rose-400"></p>
+            </div>
+
+            <div>
+              <div class="mb-1.5 flex items-center justify-between gap-3">
+                <label for="password" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                  Password
+                </label>
+                <a
+                  href="#"
+                  class="text-sm font-medium text-indigo-600 transition hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+                >
+                  Forgot password?
+                </a>
+              </div>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
+                  <i data-lucide="lock" class="h-4 w-4"></i>
+                </span>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                  aria-describedby="password-error"
+                  class="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-11 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/10"
+                />
+                <button
+                  type="button"
+                  id="toggle-password"
+                  class="absolute inset-y-0 right-2 inline-flex items-center rounded-lg px-2 text-slate-400 transition hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:hover:text-slate-200"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <i data-lucide="eye" class="h-4 w-4"></i>
+                </button>
+              </div>
+              <p id="password-error" class="mt-1.5 hidden text-sm text-rose-600 dark:text-rose-400"></p>
+            </div>
+
+            <label
+              class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 transition dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
+            >
+              <input
+                id="remember"
+                name="remember"
+                type="checkbox"
+                class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900"
+              />
+              <span>Remember me for 30 days</span>
+            </label>
+
+            <button
+              id="submit-button"
+              type="submit"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-80"
+            >
+              <span id="submit-label">Sign in</span>
+              <svg
+                id="submit-spinner"
+                class="hidden h-4 w-4 animate-spin"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" class="opacity-25" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"></path>
+              </svg>
+            </button>
+          </form>
+
+          <p class="mt-5 text-center text-sm text-slate-600 dark:text-slate-400">
+            Don't have an account?
+            <a href="/register" class="font-medium text-indigo-600 transition hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300">
+              Create one
+            </a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      lucide.createIcons();
+
+      const form = document.getElementById("login-form");
+      const banner = document.getElementById("error-banner");
+      const email = document.getElementById("email");
+      const password = document.getElementById("password");
+      const togglePassword = document.getElementById("toggle-password");
+      const submitButton = document.getElementById("submit-button");
+      const submitLabel = document.getElementById("submit-label");
+      const submitSpinner = document.getElementById("submit-spinner");
+      const emailError = document.getElementById("email-error");
+      const passwordError = document.getElementById("password-error");
+
+      function setFieldError(input, errorNode, message) {
+        const hasError = Boolean(message);
+        input.dataset.invalid = String(hasError);
+        input.setAttribute("aria-invalid", String(hasError));
+        errorNode.textContent = message || "";
+        errorNode.classList.toggle("hidden", !hasError);
+      }
+
+      function validateEmail() {
+        const value = email.value.trim();
+
+        if (!value) {
+          setFieldError(email, emailError, "Email is required.");
+          return false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          setFieldError(email, emailError, "Enter a valid email address.");
+          return false;
+        }
+
+        setFieldError(email, emailError, "");
+        return true;
+      }
+
+      function validatePassword() {
+        if (!password.value) {
+          setFieldError(password, passwordError, "Password is required.");
+          return false;
+        }
+
+        setFieldError(password, passwordError, "");
+        return true;
+      }
+
+      function setSubmitting(isSubmitting) {
+        submitButton.disabled = isSubmitting;
+        submitLabel.textContent = isSubmitting ? "Signing in..." : "Sign in";
+        submitSpinner.classList.toggle("hidden", !isSubmitting);
+      }
+
+      function showBanner(message, type = "error") {
+        banner.textContent = message;
+        banner.classList.remove("hidden");
+        banner.classList.toggle("border-rose-200", type === "error");
+        banner.classList.toggle("bg-rose-50", type === "error");
+        banner.classList.toggle("text-rose-700", type === "error");
+        banner.classList.toggle("dark:border-rose-900/50", type === "error");
+        banner.classList.toggle("dark:bg-rose-950/40", type === "error");
+        banner.classList.toggle("dark:text-rose-200", type === "error");
+        banner.classList.toggle("border-emerald-200", type === "success");
+        banner.classList.toggle("bg-emerald-50", type === "success");
+        banner.classList.toggle("text-emerald-700", type === "success");
+        banner.classList.toggle("dark:border-emerald-900/50", type === "success");
+        banner.classList.toggle("dark:bg-emerald-950/40", type === "success");
+        banner.classList.toggle("dark:text-emerald-200", type === "success");
+      }
+
+      email.addEventListener("blur", validateEmail);
+      password.addEventListener("blur", validatePassword);
+      email.addEventListener("input", () => {
+        if (email.dataset.invalid === "true") validateEmail();
+      });
+      password.addEventListener("input", () => {
+        if (password.dataset.invalid === "true") validatePassword();
+      });
+
+      togglePassword.addEventListener("click", () => {
+        const hidden = password.type === "password";
+        password.type = hidden ? "text" : "password";
+        togglePassword.setAttribute("aria-pressed", String(hidden));
+        togglePassword.setAttribute("aria-label", hidden ? "Hide password" : "Show password");
+        togglePassword.innerHTML = `<i data-lucide="${hidden ? "eye-off" : "eye"}" class="h-4 w-4"></i>`;
+        lucide.createIcons();
+      });
+
+      async function submitLogin() {
+        const payload = {
+          email: email.value.trim().toLowerCase(),
+          password: password.value,
+        };
+
+        const response = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify(payload),
+        });
+
+        const result = await response.json().catch(() => null);
+        return { response, result };
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        banner.classList.add("hidden");
+
+        const isValid = [validateEmail(), validatePassword()].every(Boolean);
+        if (!isValid) return;
+
+        setSubmitting(true);
+
+        try {
+          const { response, result } = await submitLogin();
+
+          if (!response.ok) {
+            if (response.status === 401) {
+              showBanner("Incorrect email or password.", "error");
+            } else if (response.status === 403) {
+              showBanner(result?.message || "Please verify your email before logging in.", "error");
+            } else if (response.status === 423) {
+              showBanner(result?.message || "Your account is temporarily locked. Try again later.", "error");
+            } else if (response.status === 429) {
+              showBanner(result?.message || "Too many login attempts. Please try again later.", "error");
+            } else if (response.status === 400 && Array.isArray(result?.details)) {
+              const emailIssue = result.details.find((issue) => issue.field === "email");
+              const passwordIssue = result.details.find((issue) => issue.field === "password");
+              if (emailIssue) setFieldError(email, emailError, emailIssue.issue);
+              if (passwordIssue) setFieldError(password, passwordError, passwordIssue.issue);
+              showBanner(result?.message || "Invalid input.", "error");
+            } else {
+              showBanner(result?.message || "Unable to sign in. Please try again.", "error");
+            }
+            return;
+          }
+
+          form.reset();
+          setFieldError(email, emailError, "");
+          setFieldError(password, passwordError, "");
+          showBanner(result?.message || "Signed in successfully.", "success");
+          window.setTimeout(() => {
+            window.location.href = "/";
+          }, 900);
+        } catch (error) {
+          showBanner("Network error. Please check your connection and try again.", "error");
+        } finally {
+          setSubmitting(false);
+        }
+      });
+    </script>
+  </body>
+</html>
